@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Medical Center - Excellence in Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --midnight: #0d1b2a;
+            --ocean-deep: #1b4965;
+            --seafoam: #5fa8d3;
+            --arctic: #cae9ff;
+            --pearl: #f8f9fa;
+            --coral: #ff6b6b;
+            --sage: #62929e;
+            --champagne: #f4e8d8;
+            --obsidian: #1c1c1e;
+            --silver: #a0aec0;
+            --smoke: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            line-height: 1.7;
+            color: var(--obsidian);
+            background: var(--pearl);
+            overflow-x: hidden;
+        }
+
+        /* Ambient background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 10% 20%, rgba(95, 168, 211, 0.08) 0%, transparent 40%),
+                radial-gradient(ellipse at 90% 80%, rgba(27, 73, 101, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(202, 233, 255, 0.04) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .nav-wrapper {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(30px) saturate(150%);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(95, 168, 211, 0.15);
+            box-shadow: 0 8px 32px rgba(13, 27, 42, 0.04);
+        }
+
+        nav {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.25rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--midnight);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-mark {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--seafoam) 0%, var(--ocean-deep) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: 0 8px 24px rgba(95, 168, 211, 0.25);
+            position: relative;
+        }
+
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--seafoam), var(--arctic));
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.4s ease;
+        }
+
+        .logo:hover .logo-mark::after {
+            opacity: 0.3;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--midnight);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--seafoam), var(--ocean-deep));
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--ocean-deep);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 95vh;
+            display: flex;
+            align-items: center;
+            padding: 4rem 4rem;
+            background: linear-gradient(165deg, var(--midnight) 0%, var(--ocean-deep) 50%, var(--sage) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 70%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 40px, rgba(255,255,255,0.03) 41px),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 40px, rgba(255,255,255,0.03) 41px);
+            opacity: 0.5;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(95, 168, 211, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float-orb 15s ease-in-out infinite;
+        }
+
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-50px, -50px) scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6.5rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.05;
+            margin-bottom: 2.5rem;
+            letter-spacing: -2.5px;
+            animation: slideInUp 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-text .accent {
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text .accent::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1em;
+            left: 0;
+            width: 100%;
+            height: 0.15em;
+            background: linear-gradient(90deg, var(--seafoam), var(--arctic));
+            opacity: 0.5;
+        }
+
+        .hero-text p {
+            font-size: 1.35rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 3.5rem;
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 580px;
+            animation: slideInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.15s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            animation: slideInUp 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+        }
+
+        .btn {
+            padding: 1.1rem 2.75rem;
+            border: none;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--ocean-deep);
+            box-shadow: 0 12px 40px rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 50px rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            animation: slideInRight 1s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .feature-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 24px 80px rgba(13, 27, 42, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 100px rgba(13, 27, 42, 0.25);
+        }
+
+        .feature-card:nth-child(1) {
+            top: 0;
+            left: 0;
+            width: 320px;
+            animation: float-card 8s ease-in-out infinite;
+        }
+
+        .feature-card:nth-child(2) {
+            top: 120px;
+            right: 0;
+            width: 340px;
+            animation: float-card 8s ease-in-out 2s infinite;
+        }
+
+        .feature-card:nth-child(3) {
+            bottom: 40px;
+            left: 60px;
+            width: 300px;
+            animation: float-card 8s ease-in-out 4s infinite;
+        }
+
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-25px); }
+        }
+
+        .card-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--seafoam), var(--ocean-deep));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 24px rgba(95, 168, 211, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--midnight);
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            color: var(--silver);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats-showcase {
+            background: white;
+            padding: 5rem 4rem;
+            position: relative;
+        }
+
+        .stats-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--smoke), transparent);
+        }
+
+        .stat-box:last-child::before {
+            display: none;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--ocean-deep), var(--seafoam));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            color: var(--silver);
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.75rem;
+            background: linear-gradient(135deg, rgba(95, 168, 211, 0.1), rgba(27, 73, 101, 0.08));
+            border: 1px solid rgba(95, 168, 211, 0.2);
+            border-radius: 50px;
+            color: var(--ocean-deep);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: var(--midnight);
+            margin-bottom: 2rem;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+        }
+
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--silver);
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* Departments Grid */
+        .departments-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .dept-card {
+            background: white;
+            border-radius: 28px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--smoke);
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .dept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--seafoam), var(--ocean-deep));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dept-card::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(95, 168, 211, 0.08) 0%, transparent 70%);
+            transition: all 0.8s ease;
+        }
+
+        .dept-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dept-card:hover::after {
+            top: -50%;
+            left: -50%;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 32px 80px rgba(13, 27, 42, 0.12);
+            border-color: rgba(95, 168, 211, 0.3);
+        }
+
+        .dept-icon {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, var(--seafoam), var(--ocean-deep));
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.75rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 12px 32px rgba(95, 168, 211, 0.25);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dept-card:hover .dept-icon {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .dept-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dept-card p {
+            color: var(--silver);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            background: linear-gradient(180deg, white 0%, var(--champagne) 100%);
+        }
+
+        .doctors-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.9rem 2.25rem;
+            background: white;
+            border: 2px solid var(--smoke);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            color: var(--midnight);
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--seafoam), var(--ocean-deep));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 12px 40px rgba(95, 168, 211, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--seafoam);
+            transform: translateY(-2px);
+            background: rgba(95, 168, 211, 0.05);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--smoke);
+            position: relative;
+        }
+
+        .doctor-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 32px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--seafoam), var(--ocean-deep));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .doctor-card:hover::before {
+            opacity: 1;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 32px 80px rgba(13, 27, 42, 0.15);
+        }
+
+        .doctor-image {
+            width: 100%;
+            height: 340px;
+            background: linear-gradient(135deg, rgba(95, 168, 211, 0.12), rgba(202, 233, 255, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .doctor-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(95, 168, 211, 0.3), transparent 60%);
+            animation: pulse-shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-shimmer {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .doctor-info {
+            padding: 2.75rem;
+        }
+
+        .doctor-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--midnight);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .doctor-specialty {
+            color: var(--ocean-deep);
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .doctor-details {
+            color: var(--silver);
+            margin-bottom: 1.75rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .doctor-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 28px;
+            border: 1px solid var(--smoke);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(95, 168, 211, 0.08), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 60px rgba(13, 27, 42, 0.1);
+            border-color: rgba(95, 168, 211, 0.3);
+        }
+
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, var(--seafoam), var(--ocean-deep));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.25rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 32px rgba(95, 168, 211, 0.25);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(-8deg);
+        }
+
+        .service-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--midnight);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--silver);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Appointment Section */
+        .appointment-section {
+            background: linear-gradient(165deg, var(--midnight) 0%, var(--ocean-deep) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .appointment-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, transparent 1px, transparent 50px, rgba(255,255,255,0.02) 51px);
+            opacity: 0.5;
+        }
+
+        .form-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 5rem;
+            border-radius: 40px;
+            box-shadow: 0 40px 120px rgba(13, 27, 42, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .form-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            color: var(--midnight);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .form-header p {
+            color: var(--silver);
+            font-size: 1.15rem;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 2.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.9rem;
+            color: var(--midnight);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.3rem 1.75rem;
+            border: 2px solid var(--smoke);
+            border-radius: 20px;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            background: white;
+            color: var(--midnight);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--seafoam);
+            box-shadow: 0 0 0 5px rgba(95, 168, 211, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Admin Dashboard */
+        .admin-dashboard {
+            background: var(--pearl);
+            min-height: 100vh;
+        }
+
+        .dashboard-hero {
+            background: linear-gradient(165deg, var(--midnight), var(--ocean-deep));
+            padding: 5rem 4rem;
+            color: white;
+            position: relative;
+        }
+
+        .dashboard-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0px, transparent 1px, transparent 40px, rgba(255,255,255,0.02) 41px);
+            opacity: 0.6;
+        }
+
+        .dashboard-hero h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-hero p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-grid {
+            max-width: 1600px;
+            margin: -6rem auto 4rem;
+            padding: 0 4rem;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 28px;
+            border-left: 5px solid var(--seafoam);
+            box-shadow: 0 24px 60px rgba(13, 27, 42, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 32px 80px rgba(13, 27, 42, 0.15);
+        }
+
+        .stat-card:nth-child(2) { border-left-color: var(--ocean-deep); }
+        .stat-card:nth-child(3) { border-left-color: var(--coral); }
+        .stat-card:nth-child(4) { border-left-color: var(--sage); }
+
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--ocean-deep), var(--seafoam));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--silver);
+            font-size: 1.05rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .table-section {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 4rem 5rem;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(13, 27, 42, 0.1);
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, var(--midnight), var(--ocean-deep));
+            color: white;
+            padding: 2.5rem 3rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .table-row {
+            padding: 2.5rem 3rem;
+            border-bottom: 1px solid var(--smoke);
+            display: grid;
+            grid-template-columns: 2fr 1.5fr 1.5fr 1fr 1fr 1.2fr;
+            gap: 2.5rem;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .table-row:hover {
+            background: linear-gradient(90deg, rgba(95, 168, 211, 0.04), transparent);
+        }
+
+        .table-row strong {
+            color: var(--midnight);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+        }
+
+        .status-confirmed {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+
+        .status-completed {
+            background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+            color: #3730a3;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-small {
+            padding: 0.7rem 1.4rem;
+            font-size: 0.85rem;
+            border-radius: 16px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--midnight);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 6rem 4rem 3rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--seafoam), var(--ocean-deep), var(--seafoam));
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 5rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section a:hover {
+            color: var(--seafoam);
+            padding-left: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 27, 42, 0.9);
+            backdrop-filter: blur(15px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFadeIn 0.4s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 4rem;
+            border-radius: 40px;
+            max-width: 650px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 40px 120px rgba(13, 27, 42, 0.5);
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .modal-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--midnight);
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: rgba(95, 168, 211, 0.1);
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--midnight);
+            transition: all 0.3s ease;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            background: rgba(95, 168, 211, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .alert {
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            border: 2px solid #34d399;
+        }
+
+        .alert-success p {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .departments-grid,
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .doctors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem;
+            }
+
+            .stat-box::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 3rem 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+
+            .departments-grid,
+            .doctors-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .table-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .stats-grid,
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .container {
+                padding: 5rem 2rem;
+            }
+
+            .form-container {
+                padding: 3rem 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="nav-wrapper">
+        <nav>
+            <div class="logo">
+                <div class="logo-mark">✚</div>
+                <span>MediCare</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#departments" onclick="showSection('departments')">Departments</a></li>
+                <li><a href="#doctors" onclick="showSection('doctors')">Physicians</a></li>
+                <li><a href="#services" onclick="showSection('services')">Services</a></li>
+                <li><a href="#appointment" onclick="showSection('appointment')">Appointments</a></li>
+                <li><a href="#admin" onclick="showSection('admin')">Admin</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>
+                    Excellence in<br>
+                    <span class="accent">Modern Healthcare</span>
+                </h1>
+                <p>Where cutting-edge medical expertise meets compassionate patient care. Experience healthcare reimagined for the modern world.</p>
+                
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="showSection('appointment')">
+                        Schedule Appointment
+                        <span>→</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('departments')">
+                        Explore Departments
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="feature-card">
+                    <div class="card-icon-wrapper">🏥</div>
+                    <div class="card-title">24/7 Emergency</div>
+                    <div class="card-desc">Always here when you need us most with rapid response care</div>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon-wrapper">🎖️</div>
+                    <div class="card-title">Award-Winning Care</div>
+                    <div class="card-desc">Recognized nationally for clinical excellence and innovation</div>
+                </div>
+                <div class="feature-card">
+                    <div class="card-icon-wrapper">⚡</div>
+                    <div class="card-title">Advanced Technology</div>
+                    <div class="card-desc">Latest medical equipment and treatment methods</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-showcase">
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Patients Annually</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Medical Experts</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfaction Rate</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Years of Service</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="container hidden">
+        <div class="section-header">
+            <span class="section-tag">Our Expertise</span>
+            <h2 class="section-title">Medical Departments</h2>
+            <p class="section-subtitle">Comprehensive healthcare across specialized departments, each staffed with world-class physicians and equipped with state-of-the-art facilities</p>
+        </div>
+        <div class="departments-grid" id="departmentsGrid"></div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section id="doctors" class="container doctors-section hidden">
+        <div class="section-header">
+            <span class="section-tag">Our Physicians</span>
+            <h2 class="section-title">Meet Our Doctors</h2>
+            <p class="section-subtitle">Dedicated medical professionals with extensive training and years of specialized experience, committed to providing exceptional patient care</p>
+        </div>
+        
+        <div class="doctors-filter" id="doctorsFilter"></div>
+        <div class="doctors-grid" id="doctorsGrid"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container hidden">
+        <div class="section-header">
+            <span class="section-tag">Healthcare Services</span>
+            <h2 class="section-title">What We Offer</h2>
+            <p class="section-subtitle">A complete range of medical services designed to meet every healthcare need with excellence, innovation, and compassionate care</p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section id="appointment" class="appointment-section hidden">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Book Your Appointment</h2>
+                    <p>Take the first step towards better health. Schedule a consultation with our expert physicians today.</p>
+                </div>
+                
+                <form id="appointmentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" required placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" required placeholder="Smith">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required placeholder="john.smith@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor">Preferred Physician</label>
+                            <select id="doctor" required></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Preferred Time</label>
+                            <input type="time" id="appointmentTime" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reason">Reason for Visit</label>
+                        <textarea id="reason" rows="4" placeholder="Please describe your symptoms or reason for appointment..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Submit Appointment Request
+                        <span>→</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin" class="admin-dashboard hidden">
+        <div class="dashboard-hero">
+            <div style="max-width: 1600px; margin: 0 auto;">
+                <h2>Admin Dashboard</h2>
+                <p>Manage patient appointments and healthcare requests</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalAppointments">0</div>
+                <div class="stat-label">Total Appointments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingAppointments">0</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="confirmedAppointments">0</div>
+                <div class="stat-label">Confirmed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completedAppointments">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+
+        <div class="table-section">
+            <div class="table-wrapper">
+                <div class="table-header">Appointment Requests</div>
+                <div id="appointmentsTableBody"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MediCare Medical Center</h3>
+                <p>Setting the standard for excellence in healthcare. Your trusted partner in achieving and maintaining optimal health and wellness.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#departments" onclick="showSection('departments')">Departments</a></li>
+                    <li><a href="#doctors" onclick="showSection('doctors')">Physicians</a></li>
+                    <li><a href="#services" onclick="showSection('services')">Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>📍 123 Healthcare Boulevard</li>
+                    <li>📞 +1 (555) 123-4567</li>
+                    <li>✉️ contact@medicare.health</li>
+                    <li>🕐 24/7 Emergency Care</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Patient Resources</h3>
+                <ul>
+                    <li><a href="#">Patient Portal</a></li>
+                    <li><a href="#">Medical Records</a></li>
+                    <li><a href="#">Insurance Information</a></li>
+                    <li><a href="#">Billing & Payment</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MediCare Medical Center. All rights reserved. Privacy Policy • Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Appointment Submitted</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="alert alert-success">
+                <p>Your appointment request has been successfully submitted. Our medical team will contact you within 24 hours to confirm your appointment and provide any additional information you may need.</p>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal()" style="width: 100%;">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const ADMIN_USERNAME = 'admin';
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Helper function to get Basic Auth header
+        function getAuthHeader() {
+            const credentials = btoa(`${ADMIN_USERNAME}:${ADMIN_PASSWORD}`);
+            return { 'Authorization': `Basic ${credentials}`, 'Content-Type': 'application/json' };
+        }
+
+        // API Wrapper Functions
+        const db = {
+            departments: [],
+            doctors: [],
+            services: [],
+            appointments: [],
+
+            async fetchDepartments() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/departments`);
+                    if (!response.ok) throw new Error('Failed to fetch departments');
+                    this.departments = await response.json();
+                    return this.departments;
+                } catch (error) {
+                    console.error('Error fetching departments:', error);
+                    return [];
+                }
+            },
+
+            async fetchDoctors() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/doctors`);
+                    if (!response.ok) throw new Error('Failed to fetch doctors');
+                    this.doctors = await response.json();
+                    return this.doctors;
+                } catch (error) {
+                    console.error('Error fetching doctors:', error);
+                    return [];
+                }
+            },
+
+            async fetchServices() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/services`);
+                    if (!response.ok) throw new Error('Failed to fetch services');
+                    this.services = await response.json();
+                    return this.services;
+                } catch (error) {
+                    console.error('Error fetching services:', error);
+                    return [];
+                }
+            },
+
+            async fetchAppointments() {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/appointments`, {
+                        headers: getAuthHeader()
+                    });
+                    if (!response.ok) throw new Error('Failed to fetch appointments');
+                    this.appointments = await response.json();
+                    return this.appointments;
+                } catch (error) {
+                    console.error('Error fetching appointments:', error);
+                    return [];
+                }
+            },
+
+            async addAppointment(appointment) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/appointments`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(appointment)
+                    });
+                    if (!response.ok) throw new Error('Failed to create appointment');
+                    const newAppointment = await response.json();
+                    this.appointments.push(newAppointment);
+                    return newAppointment;
+                } catch (error) {
+                    console.error('Error adding appointment:', error);
+                    throw error;
+                }
+            },
+
+            async updateAppointmentStatus(id, status) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/appointments/${id}`, {
+                        method: 'PUT',
+                        headers: getAuthHeader(),
+                        body: JSON.stringify({ status })
+                    });
+                    if (!response.ok) throw new Error('Failed to update appointment');
+                    const updated = await response.json();
+                    const index = this.appointments.findIndex(a => a.id === id);
+                    if (index !== -1) this.appointments[index] = updated;
+                    return updated;
+                } catch (error) {
+                    console.error('Error updating appointment:', error);
+                    throw error;
+                }
+            },
+
+            async deleteAppointment(id) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/appointments/${id}`, {
+                        method: 'DELETE',
+                        headers: getAuthHeader()
+                    });
+                    if (!response.ok) throw new Error('Failed to delete appointment');
+                    this.appointments = this.appointments.filter(a => a.id !== id);
+                    return true;
+                } catch (error) {
+                    console.error('Error deleting appointment:', error);
+                    throw error;
+                }
+            },
+
+            async initialize() {
+                await Promise.all([
+                    this.fetchDepartments(),
+                    this.fetchDoctors(),
+                    this.fetchServices(),
+                    this.fetchAppointments()
+                ]);
+            }
+        };
+
+        // Initialize departments (fallback hardcoded data in case API fails)
+        function initializeFallbackData() {
+            if (db.departments.length === 0) {
+                db.departments = [
+                    {
+                        id: 1,
+                        name: 'Cardiology',
+                        icon: '❤️',
+                        description: 'Comprehensive cardiovascular care with advanced diagnostic technology and expert interventional procedures for optimal heart health.'
+                    },
+                    {
+                        id: 2,
+                        name: 'Neurology',
+                        icon: '🧠',
+                        description: 'Specialized neurological care using cutting-edge imaging and treatment protocols for brain and nervous system disorders.'
+                    },
+                    {
+                        id: 3,
+                        name: 'Orthopedics',
+                        icon: '🦴',
+                        description: 'Advanced musculoskeletal care featuring minimally invasive surgical techniques and comprehensive rehabilitation programs.'
+                    },
+                    {
+                        id: 4,
+                        name: 'Pediatrics',
+                        icon: '👶',
+                        description: 'Compassionate healthcare for children from infancy through adolescence with family-centered approach.'
+                    },
+                    {
+                        id: 5,
+                        name: 'Emergency',
+                        icon: '🚑',
+                        description: 'Round-the-clock emergency services with rapid response teams and state-of-the-art trauma facilities.'
+                    },
+                    {
+                        id: 6,
+                        name: 'Oncology',
+                        icon: '🎗️',
+                        description: 'Comprehensive cancer care with multidisciplinary teams and access to cutting-edge treatment options.'
+                    },
+                    {
+                        id: 7,
+                        name: 'Radiology',
+                        icon: '📡',
+                        description: 'Advanced medical imaging services including MRI, CT, PET scans with subspecialty-trained radiologists.'
+                    },
+                    {
+                        id: 8,
+                        name: 'Surgery',
+                        icon: '⚕️',
+                        description: 'Expert surgical care across specialties with minimally invasive techniques and robotic-assisted procedures.'
+                    }
+                ];
+            }
+
+            if (db.doctors.length === 0) {
+                db.doctors = [
+                    {
+                        id: 1,
+                        name: 'Dr. Sarah Johnson',
+                        specialty: 'Cardiology',
+                        department: 'Cardiology',
+                        experience: '15 years',
+                        education: 'MD, Harvard Medical School',
+                        availability: 'Mon, Wed, Fri'
+                    },
+                    {
+                        id: 2,
+                        name: 'Dr. Michael Chen',
+                        specialty: 'Neurology',
+                        department: 'Neurology',
+                        experience: '12 years',
+                        education: 'MD, PhD, Johns Hopkins',
+                        availability: 'Tue, Thu, Sat'
+                    },
+                    {
+                        id: 3,
+                        name: 'Dr. Emily Rodriguez',
+                        specialty: 'Pediatrics',
+                        department: 'Pediatrics',
+                        experience: '10 years',
+                        education: 'MD, Stanford University',
+                        availability: 'Mon-Fri'
+                    },
+                    {
+                        id: 4,
+                        name: 'Dr. James Wilson',
+                        specialty: 'Orthopedics',
+                        department: 'Orthopedics',
+                        experience: '18 years',
+                        education: 'MD, Mayo Clinic',
+                        availability: 'Mon, Wed, Thu'
+                    },
+                    {
+                        id: 5,
+                        name: 'Dr. Lisa Anderson',
+                        specialty: 'Emergency Medicine',
+                        department: 'Emergency',
+                        experience: '8 years',
+                        education: 'MD, UCLA',
+                        availability: '24/7 Rotation'
+                    },
+                    {
+                        id: 6,
+                        name: 'Dr. David Kumar',
+                        specialty: 'Oncology',
+                        department: 'Oncology',
+                        experience: '20 years',
+                        education: 'MD, Yale University',
+                        availability: 'Tue, Wed, Fri'
+                    },
+                    {
+                        id: 7,
+                        name: 'Dr. Rachel Green',
+                        specialty: 'Radiology',
+                        department: 'Radiology',
+                        experience: '14 years',
+                        education: 'MD, Columbia University',
+                        availability: 'Mon-Sat'
+                    },
+                    {
+                        id: 8,
+                        name: 'Dr. Robert Martinez',
+                        specialty: 'General Surgery',
+                        department: 'Surgery',
+                        experience: '16 years',
+                        education: 'MD, University of Michigan',
+                        availability: 'Mon, Tue, Thu'
+                    },
+                    {
+                        id: 9,
+                        name: 'Dr. Amanda Lee',
+                        specialty: 'Cardiology',
+                        department: 'Cardiology',
+                        experience: '11 years',
+                        education: 'MD, Duke University',
+                        availability: 'Tue, Thu, Sat'
+                    },
+                    {
+                        id: 10,
+                        name: 'Dr. Christopher Brown',
+                        specialty: 'Pediatrics',
+                        department: 'Pediatrics',
+                        experience: '13 years',
+                        education: 'MD, Boston University',
+                        availability: 'Wed, Thu, Fri'
+                    }
+                ];
+            }
+
+            if (db.services.length === 0) {
+                db.services = [
+                    {
+                        id: 1,
+                        name: '24/7 Emergency Care',
+                        icon: '🚨',
+                        description: 'Immediate medical attention with rapid response teams and comprehensive trauma services available around the clock'
+                    },
+                    {
+                        id: 2,
+                        name: 'Advanced Diagnostics',
+                        icon: '🔬',
+                        description: 'State-of-the-art imaging technology including MRI, CT, PET scans and comprehensive laboratory services'
+                    },
+                    {
+                        id: 3,
+                        name: 'Surgical Excellence',
+                        icon: '🏥',
+                        description: 'Modern operating theaters equipped with robotic surgery systems and expert surgical teams'
+                    },
+                    {
+                        id: 4,
+                        name: 'On-Site Pharmacy',
+                        icon: '💊',
+                        description: 'Full-service pharmacy providing convenient access to medications and expert pharmaceutical care'
+                    },
+                    {
+                        id: 5,
+                        name: 'Physical Therapy',
+                        icon: '🤸',
+                        description: 'Comprehensive rehabilitation services with licensed therapists and advanced recovery equipment'
+                    },
+                    {
+                        id: 6,
+                        name: 'Telehealth Services',
+                        icon: '💻',
+                        description: 'Virtual consultations and remote patient monitoring for convenient access to healthcare'
+                    },
+                    {
+                        id: 7,
+                        name: 'Blood Services',
+                        icon: '🩸',
+                        description: 'Complete blood bank facilities with donation center and emergency transfusion services'
+                    },
+                    {
+                        id: 8,
+                        name: 'Nutrition & Wellness',
+                        icon: '🥗',
+                        description: 'Professional dietary counseling and personalized nutritional support programs'
+                    }
+                ];
+            }
+        }
+
+        async function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => {
+                if (section.id !== 'home') {
+                    section.classList.add('hidden');
+                }
+            });
+
+            const section = document.getElementById(sectionId);
+            if (section && sectionId !== 'home') {
+                section.classList.remove('hidden');
+                section.scrollIntoView({ behavior: 'smooth' });
+            } else if (sectionId === 'home') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            if (sectionId === 'departments') await renderDepartments();
+            else if (sectionId === 'doctors') await renderDoctors();
+            else if (sectionId === 'services') await renderServices();
+            else if (sectionId === 'admin') await renderAdminDashboard();
+        }
+
+        async function renderDepartments() {
+            const grid = document.getElementById('departmentsGrid');
+            const departments = db.departments.length > 0 ? db.departments : await db.fetchDepartments();
+            initializeFallbackData();
+            grid.innerHTML = departments.map(dept => `
+                <div class="dept-card">
+                    <div class="dept-icon">${dept.icon}</div>
+                    <h3>${dept.name}</h3>
+                    <p>${dept.description}</p>
+                </div>
+            `).join('');
+        }
+
+        async function renderDoctors(filterDept = null) {
+            const grid = document.getElementById('doctorsGrid');
+            const filterContainer = document.getElementById('doctorsFilter');
+            
+            const doctors = db.doctors.length > 0 ? db.doctors : await db.fetchDoctors();
+            initializeFallbackData();
+            
+            const departments = ['All', ...new Set(doctors.map(d => d.department))];
+            filterContainer.innerHTML = departments.map(dept => `
+                <button class="filter-btn ${dept === (filterDept || 'All') ? 'active' : ''}" 
+                        onclick="renderDoctors('${dept}')">
+                    ${dept}
+                </button>
+            `).join('');
+
+            const filtered = filterDept && filterDept !== 'All' 
+                ? doctors.filter(d => d.department === filterDept)
+                : doctors;
+
+            grid.innerHTML = filtered.map(doctor => `
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>${doctor.name}</h3>
+                        <div class="doctor-specialty">${doctor.specialty}</div>
+                        <div class="doctor-details">${doctor.education}</div>
+                        <div class="doctor-meta">
+                            <div class="meta-item">📅 ${doctor.availability}</div>
+                            <div class="meta-item">⏱️ ${doctor.experience}</div>
+                        </div>
+                        <button class="btn btn-primary btn-small" onclick="bookWithDoctor('${doctor.name}', '${doctor.department}')">
+                            Book Appointment
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            const services = db.services.length > 0 ? db.services : await db.fetchServices();
+            initializeFallbackData();
+            grid.innerHTML = services.map(service => `
+                <div class="service-card">
+                    <div class="service-icon">${service.icon}</div>
+                    <h4>${service.name}</h4>
+                    <p>${service.description}</p>
+                </div>
+            `).join('');
+        }
+
+        async function bookWithDoctor(doctorName, department) {
+            await showSection('appointment');
+            
+            setTimeout(() => {
+                const deptSelect = document.getElementById('department');
+                const doctorSelect = document.getElementById('doctor');
+                
+                for (let i = 0; i < deptSelect.options.length; i++) {
+                    if (deptSelect.options[i].text === department) {
+                        deptSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                
+                updateDoctorOptions();
+                
+                setTimeout(() => {
+                    for (let i = 0; i < doctorSelect.options.length; i++) {
+                        if (doctorSelect.options[i].text === doctorName) {
+                            doctorSelect.selectedIndex = i;
+                            break;
+                        }
+                    }
+                }, 100);
+            }, 100);
+        }
+
+        async function initializeAppointmentForm() {
+            const deptSelect = document.getElementById('department');
+            const departments = db.departments.length > 0 ? db.departments : await db.fetchDepartments();
+            initializeFallbackData();
+            deptSelect.innerHTML = '<option value="">Select Department</option>' + 
+                departments.map(dept => `<option value="${dept.name}">${dept.name}</option>`).join('');
+
+            deptSelect.addEventListener('change', updateDoctorOptions);
+            
+            const dateInput = document.getElementById('appointmentDate');
+            dateInput.setAttribute('min', new Date().toISOString().split('T')[0]);
+        }
+
+        function updateDoctorOptions() {
+            const deptSelect = document.getElementById('department');
+            const doctorSelect = document.getElementById('doctor');
+            const selectedDept = deptSelect.value;
+            
+            if (!selectedDept) {
+                doctorSelect.innerHTML = '<option value="">Select Physician</option>';
+                return;
+            }
+
+            const doctors = db.doctors.filter(d => d.department === selectedDept);
+            doctorSelect.innerHTML = '<option value="">Select Physician</option>' +
+                doctors.map(doc => `<option value="${doc.name}">${doc.name}</option>`).join('');
+        }
+
+        document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            try {
+                await db.addAppointment({
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    department: document.getElementById('department').value,
+                    doctor: document.getElementById('doctor').value,
+                    date: document.getElementById('appointmentDate').value,
+                    time: document.getElementById('appointmentTime').value,
+                    reason: document.getElementById('reason').value
+                });
+                
+                document.getElementById('successModal').classList.add('active');
+                this.reset();
+            } catch (error) {
+                alert('Error submitting appointment. Please try again.');
+                console.error('Error:', error);
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        async function renderAdminDashboard() {
+            await updateStats();
+            await renderAppointmentsTable();
+        }
+
+        async function updateStats() {
+            const appointments = db.appointments.length > 0 ? db.appointments : await db.fetchAppointments();
+            document.getElementById('totalAppointments').textContent = appointments.length;
+            document.getElementById('pendingAppointments').textContent = 
+                appointments.filter(a => a.status === 'pending').length;
+            document.getElementById('confirmedAppointments').textContent = 
+                appointments.filter(a => a.status === 'confirmed').length;
+            document.getElementById('completedAppointments').textContent = 
+                appointments.filter(a => a.status === 'completed').length;
+        }
+
+        async function renderAppointmentsTable() {
+            const tbody = document.getElementById('appointmentsTableBody');
+            const appointments = (db.appointments.length > 0 ? db.appointments : await db.fetchAppointments())
+                .sort((a, b) => new Date(b.created_at || b.submittedAt) - new Date(a.created_at || a.submittedAt));
+
+            if (appointments.length === 0) {
+                tbody.innerHTML = '<div style="padding: 4rem; text-align: center; color: var(--silver); font-size: 1.15rem;">No appointments scheduled</div>';
+                return;
+            }
+
+            tbody.innerHTML = appointments.map(apt => `
+                <div class="table-row">
+                    <div>
+                        <strong>${apt.firstName || apt.first_name} ${apt.lastName || apt.last_name}</strong><br>
+                        <span style="color: var(--silver); font-size: 0.9rem;">${apt.email}</span>
+                    </div>
+                    <div>${apt.department}</div>
+                    <div>${apt.doctor}</div>
+                    <div>
+                        ${new Date(apt.date).toLocaleDateString()}<br>
+                        <span style="color: var(--silver); font-size: 0.9rem;">${apt.time}</span>
+                    </div>
+                    <div>
+                        <span class="status-badge status-${apt.status}">${apt.status}</span>
+                    </div>
+                    <div class="action-buttons">
+                        ${apt.status === 'pending' ? `
+                            <button class="btn btn-primary btn-small" onclick="updateStatus(${apt.id}, 'confirmed')">
+                                Confirm
+                            </button>
+                        ` : ''}
+                        ${apt.status === 'confirmed' ? `
+                            <button class="btn btn-primary btn-small" onclick="updateStatus(${apt.id}, 'completed')">
+                                Complete
+                            </button>
+                        ` : ''}
+                        <button class="btn btn-secondary btn-small" onclick="deleteAppointment(${apt.id})">
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function updateStatus(id, status) {
+            try {
+                await db.updateAppointmentStatus(id, status);
+                await renderAdminDashboard();
+            } catch (error) {
+                alert('Error updating appointment status. Please try again.');
+            }
+        }
+
+        async function deleteAppointment(id) {
+            if (confirm('Are you sure you want to delete this appointment?')) {
+                try {
+                    await db.deleteAppointment(id);
+                    await renderAdminDashboard();
+                } catch (error) {
+                    alert('Error deleting appointment. Please try again.');
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            await db.initialize();
+            initializeFallbackData();
+            await initializeAppointmentForm();
+            await renderDepartments();
+            await renderDoctors();
+            await renderServices();
+        });
+    </script>
+</body>
+</html>
